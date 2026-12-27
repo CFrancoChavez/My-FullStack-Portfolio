@@ -17,14 +17,14 @@ export default function Hero() {
     return (
       <section
         id="home"
-        className="min-h-screen flex items-center justify-center bg-white dark:bg-gray-950 pt-20"
+        className="min-h-screen flex items-center justify-center bg-white dark:bg-gray-950 pt-[max(5rem,calc(var(--site-header-height,4rem)+0.75rem))]"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div className="w-full min-w-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="animate-pulse">
             <div className="h-16 bg-gray-200 dark:bg-gray-800 rounded mb-6 max-w-2xl mx-auto"></div>
             <div className="h-8 bg-gray-200 dark:bg-gray-800 rounded mb-8 max-w-xl mx-auto"></div>
             <div className="h-6 bg-gray-200 dark:bg-gray-800 rounded mb-8 max-w-3xl mx-auto"></div>
-            <div className="flex gap-4 justify-center">
+            <div className="flex flex-wrap gap-4 justify-center">
               <div className="h-12 w-40 bg-gray-200 dark:bg-gray-800 rounded"></div>
               <div className="h-12 w-40 bg-gray-200 dark:bg-gray-800 rounded"></div>
             </div>
@@ -37,9 +37,9 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="min-h-screen flex items-center justify-center bg-white dark:bg-gray-950 pt-20"
+      className="min-h-screen flex items-center justify-center bg-white dark:bg-gray-950 pt-[max(5rem,calc(var(--site-header-height,4rem)+0.75rem))]"
     >
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div className="w-full min-w-0 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
@@ -48,7 +48,7 @@ export default function Hero() {
           
 
           {/* Main heading */}
-          <h1 className="text-4xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6 leading-tight text-balance">
+          <h1 className="text-4xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6 leading-tight text-balance [overflow-wrap:anywhere]">
             {t("hero.title")}
           </h1>
 
