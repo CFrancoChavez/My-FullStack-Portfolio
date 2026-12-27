@@ -48,7 +48,7 @@ export default function Hero() {
           
 
           {/* Main heading */}
-          <h1 className="text-4xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6 leading-tight text-balance [overflow-wrap:anywhere]">
+          <h1 className="text-3xl sm:text-4xl md:text-6xl font-bold text-gray-900 dark:text-white mb-6 leading-tight text-balance [overflow-wrap:anywhere]">
             {t("hero.title")}
           </h1>
 
