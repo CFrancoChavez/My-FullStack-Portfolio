@@ -2,11 +2,12 @@
 
 import { motion } from "framer-motion"
 import { useLanguage } from "@/contexts/LanguageContext"
+import ProjectManagementIcon from "./icons/ProjectManagementIcon"
 import WebScraperIcon from "./icons/WebScraperIcon"
 import OcrIcon from "./icons/OcrIcon"
 
 export default function Projects() {
-  const { t, isLoading } = useLanguage()
+  const { t, isLoading, language } = useLanguage()
 
   if (isLoading) {
     return null
@@ -14,17 +15,21 @@ export default function Projects() {
 
   const projects = [
     {
+      title: t("projects.items.management.title"),
+      description: t("projects.items.management.description"),
+      icon: ProjectManagementIcon,
+      demo: `/videos/projects-${language}.mp4`,
+    },
+    {
       title: t("projects.items.webScraper.title"),
       description: t("projects.items.webScraper.description"),
       icon: WebScraperIcon,
-      github: "https://github.com/CFrancoChavez/Mi-App-Webscraper",
       demo: "https://youtu.be/_TcldXJD1Xc?si=eD0JcLLVqF-R5DN2",
     },
     {
       title: t("projects.items.ocr.title"),
       description: t("projects.items.ocr.description"),
       icon: OcrIcon,
-      github: "https://github.com/CFrancoChavez/OCR-Marcacion",
       demo: "https://huggingface.co/spaces/FrancoCH/ocr-marcacion",
     },
   ]
@@ -46,7 +51,7 @@ export default function Projects() {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
           {projects.map((project, index) => {
             const IconComponent = project.icon
             return (
@@ -55,11 +60,11 @@ export default function Projects() {
                 initial={{ opacity: 0, y: 50 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col border border-gray-100 dark:border-gray-700 max-w-md mx-auto w-full"
+                className="bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 flex flex-col border border-gray-100 dark:border-gray-700 max-w-md mx-auto w-full min-w-0 [overflow-wrap:anywhere] md:last:col-span-2 xl:last:col-span-1"
               >
                 <div className="p-6 flex flex-col flex-1">
                   <div className="bg-gray-50 dark:bg-gray-900 rounded-xl p-6 mb-6 flex items-center justify-center min-h-[320px]">
-                    <div className="w-52 h-52">
+                    <div className="w-52 max-w-full aspect-square">
                       <IconComponent />
                     </div>
                   </div>
@@ -71,35 +76,15 @@ export default function Projects() {
                     {project.description}
                   </p>
 
-                 
-                  <div className="flex gap-3 mt-auto">
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => {
-                        if (project.github === "#") {
-                          e.preventDefault()
-                        }
-                      }}
-                      className="flex-1 text-center px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-200 hover:border-blue-600 hover:text-blue-600 dark:hover:border-blue-400 dark:hover:text-blue-400 transition-colors text-sm font-medium"
-                    >
-                      {t("projects.buttons.github")}
-                    </a>
-                    <a
-                      href={project.demo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => {
-                        if (project.demo === "#") {
-                          e.preventDefault()
-                        }
-                      }}
-                      className="flex-1 text-center px-4 py-2 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition-colors text-sm font-medium"
-                    >
-                      {t("projects.buttons.demo")}
-                    </a>
-                  </div>
+                  <a
+                    href={project.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-auto text-center px-4 py-3 rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition-colors text-sm font-medium focus-visible:outline-offset-4"
+                  >
+                    {t("projects.buttons.demo")}
+                    <span className="sr-only">: {project.title}</span>
+                  </a>
                 </div>
               </motion.div>
             )

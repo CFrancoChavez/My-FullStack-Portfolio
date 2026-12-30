@@ -96,10 +96,13 @@
       "inProgress": "In Progress"
     },
     "buttons": {
-      "github": "GitHub",
-      "demo": "Demo"
+      "demo": "View demo"
     },
     "items": {
+      "management": {
+        "title": "Electrical Project Management",
+        "description": "Teams manage the technical details of electrical projects, discuss and approve changes on drawings, and track material quantities in one shared workspace."
+      },
       "webScraper": {
         "title": "Advanced Web Scraper & Data Automation System",
         "subtitle": "Real project · Market Data Integration",

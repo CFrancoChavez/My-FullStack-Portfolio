@@ -96,10 +96,13 @@
       "inProgress": "En Progreso"
     },
     "buttons": {
-      "github": "GitHub",
-      "demo": "Demo"
+      "demo": "Ver demo"
     },
     "items": {
+      "management": {
+        "title": "Gestión de Proyectos Eléctricos",
+        "description": "Sistema colaborativo que integra la gestión técnica de proyectos, las consultas y aprobaciones sobre planos y el cómputo de materiales en un mismo entorno de trabajo."
+      },
       "webScraper": {
         "title": "Sistema Avanzado de Web Scraping y Automatización de Datos",
         "subtitle": "Caso real · Integración de Datos de Mercado",
